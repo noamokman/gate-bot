@@ -5,6 +5,10 @@
     "about": "О проекте",
     "telegram": "Telegram",
     "logout": "Выйти",
+    "menu": "Меню",
+    "closeMenu": "Закрыть меню",
+    "toggleTheme": "Переключить тему",
+    "language": "Язык",
     "logoutFailed": "Не удалось выйти. Попробуйте ещё раз."
   },
   "login": {

@@ -1,6 +1,6 @@
 <%- include('../partials/header') %>
   <div class="card">
-    <h1><%= t('admin.allowedUsers') %></h1>
+    <h1><%- icon('accountMultiple') %><%= t('admin.allowedUsers') %></h1>
     <% if (allowedUsers.length === 0) { %>
       <p><%= t('admin.noUsers') %></p>
     <% } else { %>
@@ -27,10 +27,10 @@
                 <%= primary %>
                 <% if (fullName && fullName !== primary) { %><br><span style="font-size:0.8rem;color:var(--text-secondary)"><%= fullName %></span><% } %>
               </td>
-              <td><span class="badge badge-<%= u.sourceType %>"><%= u.sourceType %></span></td>
+              <td><span class="badge badge-<%= u.sourceType %>"><%- icon(u.sourceType === 'telegram' ? 'telegram' : 'web') %><%= u.sourceType %></span></td>
               <td><%= u.email || u.sourceUserId %></td>
               <td>
-                <button type="button" class="btn btn-danger" data-action="/api/admin/users/<%= u.sourceType %>/<%= u.sourceUserId %>/remove" style="padding: 0.3rem 0.75rem; font-size: 0.8rem;"><%= t('admin.remove') %></button>
+                <button type="button" class="btn btn-danger" data-action="/api/admin/users/<%= u.sourceType %>/<%= u.sourceUserId %>/remove" style="padding: 0.3rem 0.75rem; font-size: 0.8rem;"><%- icon('accountRemove') %><%= t('admin.remove') %></button>
               </td>
             </tr>
           <% }) %>
@@ -38,7 +38,7 @@
       </table>
     <% } %>
   </div>
-  <a href="/admin">&larr; <%= t('admin.back') %></a>
+  <a href="/admin" class="back-link"><%- icon('arrowLeft') %><%= t('admin.back') %></a>
   <script>
     (function() {
       var buttons = document.querySelectorAll('[data-action]');

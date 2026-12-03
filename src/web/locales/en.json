@@ -5,6 +5,10 @@
     "about": "About",
     "telegram": "Telegram",
     "logout": "Logout",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "toggleTheme": "Toggle theme",
+    "language": "Language",
     "logoutFailed": "Logout failed. Please try again."
   },
   "login": {

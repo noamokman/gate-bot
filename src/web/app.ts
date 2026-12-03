@@ -11,6 +11,7 @@ import { adminRouter } from './routes/admin.js';
 import { apiRouter } from './routes/api.js';
 import { ensureAuth, ensureAdmin } from './middleware.js';
 import { detectLocale, t } from './locales/index.js';
+import { renderIcon } from './icons.js';
 import { registerHealthCheck } from './health.js';
 
 // eslint-disable-next-line @typescript-eslint/naming-convention
@@ -58,6 +59,7 @@ export const startWebServer = async () => {
     req.session.locale = locale;
 
     res.locals.t = (key: string) => t(locale, key);
+    res.locals.icon = renderIcon;
     res.locals.locale = locale;
     res.locals.telegramUsername = getTelegramUsername();
 
