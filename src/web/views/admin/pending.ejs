@@ -1,6 +1,6 @@
 <%- include('../partials/header') %>
   <div class="card">
-    <h1><%= t('admin.pendingRequests') %></h1>
+    <h1><%- icon('accountClock') %><%= t('admin.pendingRequests') %></h1>
     <% if (pendingRequests.length === 0) { %>
       <p><%= t('admin.noPending') %></p>
     <% } else { %>
@@ -28,12 +28,12 @@
                 <%= primary %>
                 <% if (fullName && fullName !== primary) { %><br><span style="font-size:0.8rem;color:var(--text-secondary)"><%= fullName %></span><% } %>
               </td>
-              <td><span class="badge badge-<%= r.sourceType %>"><%= r.sourceType %></span></td>
+              <td><span class="badge badge-<%= r.sourceType %>"><%- icon(r.sourceType === 'telegram' ? 'telegram' : 'web') %><%= r.sourceType %></span></td>
               <td><%= r.email || (r.username ? '@' + r.username : '') || r.sourceUserId %></td>
               <td><%= new Date(r.requestedAt).toLocaleString() %></td>
               <td>
-                <button type="button" class="btn btn-success" data-action="/api/admin/pending/<%= r.id %>/allow" style="padding: 0.3rem 0.75rem; font-size: 0.8rem;"><%= t('admin.allow') %></button>
-                <button type="button" class="btn btn-danger" data-action="/api/admin/pending/<%= r.id %>/deny" style="padding: 0.3rem 0.75rem; font-size: 0.8rem;"><%= t('admin.deny') %></button>
+                <button type="button" class="btn btn-success" data-action="/api/admin/pending/<%= r.id %>/allow" style="padding: 0.3rem 0.75rem; font-size: 0.8rem;"><%- icon('check') %><%= t('admin.allow') %></button>
+                <button type="button" class="btn btn-danger" data-action="/api/admin/pending/<%= r.id %>/deny" style="padding: 0.3rem 0.75rem; font-size: 0.8rem;"><%- icon('close') %><%= t('admin.deny') %></button>
               </td>
             </tr>
           <% }) %>
@@ -41,7 +41,7 @@
       </table>
     <% } %>
   </div>
-  <a href="/admin">&larr; <%= t('admin.back') %></a>
+  <a href="/admin" class="back-link"><%- icon('arrowLeft') %><%= t('admin.back') %></a>
   <script>
     (function() {
       var buttons = document.querySelectorAll('[data-action]');

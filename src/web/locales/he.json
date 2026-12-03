@@ -5,6 +5,10 @@
     "about": "אודות",
     "telegram": "טלגרם",
     "logout": "התנתק",
+    "menu": "תפריט",
+    "closeMenu": "סגור תפריט",
+    "toggleTheme": "החלף ערכת נושא",
+    "language": "שפה",
     "logoutFailed": "ההתנתקות נכשלה. נסה שוב."
   },
   "login": {

@@ -50,7 +50,28 @@
     nav .brand img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
     nav a { color: var(--primary); text-decoration: none; font-size: 0.9rem; }
     nav a:hover { text-decoration: underline; }
-    nav a.telegram-link { display: inline-flex; align-items: center; gap: 0.35rem; }
+    nav a .icon { margin-inline-end: 0.4rem; }
+    nav .lang-field { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--text-secondary); }
+    /* An icon beside a label stays inline and relies on `vertical-align`, which anchors the glyph
+       to the text baseline: that is what puts its optical centre on the cap height. Centring it in
+       a flex row instead (`align-items: center`) puts it on the line box, which every font's
+       descent space pushes below the text — visibly low, and worse the larger the font gets. */
+    .icon {
+      width: 1em;
+      height: 1em;
+      vertical-align: -0.125em;
+      flex-shrink: 0;
+    }
+    .icon-label .icon { margin-inline-end: 0.4rem; color: var(--text-secondary); }
+    .icon-telegram { color: #4a9eff; }
+    .back-link .icon { margin-inline-end: 0.4rem; }
+    /* Icon-only buttons swap glyphs in CSS so no script has to rewrite their contents. */
+    .nav-toggle .icon-close { display: none; }
+    .nav-toggle[aria-expanded="true"] .icon-close { display: inline; }
+    .nav-toggle[aria-expanded="true"] .icon-menu { display: none; }
+    .btn-theme .icon-sun { display: none; }
+    [data-theme="dark"] .btn-theme .icon-sun { display: inline; }
+    [data-theme="dark"] .btn-theme .icon-night { display: none; }
     nav .spacer { flex: 1; }
     nav .user-name { font-size: 0.85rem; color: var(--text-secondary); align-items: center; display: flex; }
     nav select.lang-select {
@@ -74,6 +95,7 @@
       transition: background 0.2s, border-color 0.2s;
     }
     .card h1 { font-size: 1.25rem; margin-bottom: 1rem; }
+    .card h1 .icon { margin-inline-end: 0.5rem; color: var(--primary); }
     .card p { color: var(--text-secondary); margin-bottom: 0.75rem; }
     .btn {
       display: inline-flex;
@@ -137,6 +159,7 @@
       font-size: 0.75rem;
       font-weight: 500;
     }
+    .badge .icon { margin-inline-end: 0.3rem; }
     .badge-telegram { background: #1a3a5c; color: #8bb8f0; }
     .badge-web { background: #1a3a2e; color: #34d399; }
     .avatar {
@@ -163,6 +186,7 @@
       text-align: center;
     }
     .stat-value { font-size: 2rem; font-weight: 700; }
+    .stat-icon { font-size: 1.75rem; line-height: 1; color: var(--primary); margin-bottom: 0.5rem; }
     .stat-label { font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.25rem; }
     form.inline { display: inline; }
     .mt-1 { margin-top: 1rem; }
@@ -184,7 +208,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1rem;
       flex: 1;
     }
     .nav-backdrop {
@@ -249,7 +273,8 @@
         line-height: 1;
       }
       .nav-links a, .nav-links button, .nav-links form { width: 100%; }
-      .nav-links select.lang-select { width: 100%; }
+      .nav-links .lang-field { width: 100%; }
+      .nav-links .lang-field select.lang-select { flex: 1; }
       nav .spacer { display: none; }
       nav .user-name { padding: 0.5rem 0; font-size: 0.9rem; }
       .container { margin: 1rem auto; }
@@ -295,30 +320,37 @@
   <nav>
     <a href="/" class="brand"><img src="/assets/icon.png" alt="Gate Bot logo">Gate Bot</a>
     <% if (typeof user !== 'undefined' && user) { %>
-      <button class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="Menu">☰</button>
+      <button class="nav-toggle" id="navToggle" aria-controls="navLinks" aria-expanded="false" aria-label="<%= t('nav.menu') %>">
+        <%- icon('menu', 'icon-menu') %><%- icon('close', 'icon-close') %>
+      </button>
       <div class="nav-backdrop" id="navBackdrop"></div>
       <div class="nav-links" id="navLinks">
-      <button class="nav-drawer-close" id="navDrawerClose" aria-label="Close menu">✕</button>
-      <a href="/"><%= t('nav.dashboard') %></a>
+      <button class="nav-drawer-close" id="navDrawerClose" aria-label="<%= t('nav.closeMenu') %>"><%- icon('close') %></button>
+      <a href="/"><%- icon('viewDashboard') %><%= t('nav.dashboard') %></a>
       <% if (user.isAdmin) { %>
-        <a href="/admin"><%= t('nav.admin') %></a>
+        <a href="/admin"><%- icon('shieldAccount') %><%= t('nav.admin') %></a>
       <% } %>
-      <a href="/about"><%= t('nav.about') %></a>
+      <a href="/about"><%- icon('information') %><%= t('nav.about') %></a>
       <% if (typeof telegramUsername !== 'undefined' && telegramUsername) { %>
         <a href="https://t.me/<%= telegramUsername %>" target="_blank" rel="noopener noreferrer" class="telegram-link">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+          <%- icon('telegram') %>
           <%= t('nav.telegram') %>
         </a>
       <% } %>
       <span class="spacer"></span>
       <span class="user-name"><% if (user.picture) { %><img src="<%= user.picture %>" alt="" class="avatar"><% } %><%= user.name %></span>
-      <select name="locale" class="lang-select" id="langSelect">
-        <option value="en" <%= locale === 'en' ? 'selected' : '' %>>English</option>
-        <option value="ru" <%= locale === 'ru' ? 'selected' : '' %>>Русский</option>
-        <option value="he" <%= locale === 'he' ? 'selected' : '' %>>עברית</option>
-      </select>
-      <button class="btn-theme" id="themeToggle" title="Toggle theme"></button>
-      <a href="#" id="logoutLink"><%= t('nav.logout') %></a>
+      <span class="lang-field">
+        <%- icon('translate') %>
+        <select name="locale" class="lang-select" id="langSelect" aria-label="<%= t('nav.language') %>">
+          <option value="en" <%= locale === 'en' ? 'selected' : '' %>>English</option>
+          <option value="ru" <%= locale === 'ru' ? 'selected' : '' %>>Русский</option>
+          <option value="he" <%= locale === 'he' ? 'selected' : '' %>>עברית</option>
+        </select>
+      </span>
+      <button class="btn-theme" id="themeToggle" type="button" title="<%= t('nav.toggleTheme') %>" aria-label="<%= t('nav.toggleTheme') %>">
+        <%- icon('weatherSunny', 'icon-sun') %><%- icon('weatherNight', 'icon-night') %>
+      </button>
+      <a href="#" id="logoutLink"><%- icon('logout') %><%= t('nav.logout') %></a>
       </div>
     <% } %>
   </nav>
@@ -328,22 +360,17 @@
       var btn = document.getElementById('themeToggle');
       if (!btn) return;
       var html = document.documentElement;
-      function updateBtn() {
-        btn.textContent = html.getAttribute('data-theme') === 'dark' ? '\u{2600}\u{FE0F}' : '\u{1F319}';
-      }
-      updateBtn();
+      // The sun/moon glyphs are both in the button and CSS shows the right one for the theme.
       btn.addEventListener('click', function() {
         var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
         html.setAttribute('data-theme', next);
         localStorage.setItem('theme', next);
-        updateBtn();
       });
       if (window.matchMedia) {
         var mq = window.matchMedia('(prefers-color-scheme: light)');
         mq.addEventListener('change', function() {
           if (!localStorage.getItem('theme')) {
             html.setAttribute('data-theme', mq.matches ? 'light' : 'dark');
-            updateBtn();
           }
         });
       }
@@ -353,8 +380,8 @@
       var links = document.getElementById('navLinks');
       var backdrop = document.getElementById('navBackdrop');
       var closeBtn = document.getElementById('navDrawerClose');
-      function openNav() { links.classList.add('open'); backdrop.classList.add('open'); toggle.setAttribute('aria-expanded', 'true'); toggle.textContent = '\u2715'; }
-      function closeNav() { links.classList.remove('open'); backdrop.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); toggle.textContent = '\u2630'; }
+      function openNav() { links.classList.add('open'); backdrop.classList.add('open'); toggle.setAttribute('aria-expanded', 'true'); }
+      function closeNav() { links.classList.remove('open'); backdrop.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }
       if (toggle && links) {
         toggle.addEventListener('click', function() {
           if (links.classList.contains('open')) { closeNav(); } else { openNav(); }

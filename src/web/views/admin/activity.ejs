@@ -1,6 +1,17 @@
 <%- include('../partials/header') %>
+  <%
+    // One icon per logged action, so a scan of the table shows what happened at a glance.
+    const actionIcons = {
+      gate_opened: 'gateOpen',
+      gate_open_failed: 'alertCircle',
+      access_requested: 'accountQuestion',
+      access_allowed: 'check',
+      access_denied: 'close',
+      user_removed: 'accountRemove',
+    };
+  %>
   <div class="card">
-    <h1><%= t('activity.title') %></h1>
+    <h1><%- icon('history') %><%= t('activity.title') %></h1>
     <% if (entries.length === 0) { %>
       <p><%= t('activity.noActivity') %></p>
     <% } else { %>
@@ -19,8 +30,7 @@
               <td><% if (entry.actor.picture) { %><img src="<%= entry.actor.picture %>" alt="" style="width:32px;height:32px;border-radius:50%;vertical-align:middle"><% } %></td>
               <td><%= entry.actor.name || entry.actor.username || entry.actor.email || entry.actor.id %></td>
               <td>
-                <%= t('activity.' + entry.action) %>
-                <% if (entry.target) { %>: <strong><%= entry.target %></strong><% } %>
+                <span class="icon-label"><%- icon(actionIcons[entry.action] || 'information') %><%= t('activity.' + entry.action) %><% if (entry.target) { %>: <strong><%= entry.target %></strong><% } %></span>
               </td>
               <td><%= entry.timestamp.replace('T', ' ').replace(/\.\d+Z$/, '') %> UTC</td>
             </tr>
@@ -29,5 +39,5 @@
       </table>
     <% } %>
   </div>
-  <a href="/admin">&larr; <%= t('admin.back') %></a>
+  <a href="/admin" class="back-link"><%- icon('arrowLeft') %><%= t('admin.back') %></a>
 <%- include('../partials/footer') %>
