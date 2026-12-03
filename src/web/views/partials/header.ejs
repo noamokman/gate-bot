@@ -48,20 +48,23 @@
     }
     nav .brand { font-weight: 600; font-size: 1.1rem; color: var(--text); text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem; }
     nav .brand img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
-    nav a { color: var(--primary); text-decoration: none; font-size: 0.9rem; display: inline-flex; align-items: center; gap: 0.4rem; }
+    nav a { color: var(--primary); text-decoration: none; font-size: 0.9rem; }
     nav a:hover { text-decoration: underline; }
-    nav a.telegram-link { display: inline-flex; align-items: center; gap: 0.35rem; }
+    nav a .icon { margin-inline-end: 0.4rem; }
     nav .lang-field { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--text-secondary); }
+    /* An icon beside a label stays inline and relies on `vertical-align`, which anchors the glyph
+       to the text baseline: that is what puts its optical centre on the cap height. Centring it in
+       a flex row instead (`align-items: center`) puts it on the line box, which every font's
+       descent space pushes below the text — visibly low, and worse the larger the font gets. */
     .icon {
       width: 1em;
       height: 1em;
       vertical-align: -0.125em;
       flex-shrink: 0;
     }
-    .icon-label { display: inline-flex; align-items: center; gap: 0.4rem; }
-    .icon-label .icon { color: var(--text-secondary); }
+    .icon-label .icon { margin-inline-end: 0.4rem; color: var(--text-secondary); }
     .icon-telegram { color: #4a9eff; }
-    .back-link { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .back-link .icon { margin-inline-end: 0.4rem; }
     /* Icon-only buttons swap glyphs in CSS so no script has to rewrite their contents. */
     .nav-toggle .icon-close { display: none; }
     .nav-toggle[aria-expanded="true"] .icon-close { display: inline; }
@@ -91,8 +94,8 @@
       margin-bottom: 1rem;
       transition: background 0.2s, border-color 0.2s;
     }
-    .card h1 { font-size: 1.25rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
-    .card h1 .icon { color: var(--primary); }
+    .card h1 { font-size: 1.25rem; margin-bottom: 1rem; }
+    .card h1 .icon { margin-inline-end: 0.5rem; color: var(--primary); }
     .card p { color: var(--text-secondary); margin-bottom: 0.75rem; }
     .btn {
       display: inline-flex;
@@ -150,14 +153,13 @@
     .message-success { background: #1a3a2e; color: #34d399; }
     .message-error { background: #3a1a1a; color: #f87171; }
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
+      display: inline-block;
       padding: 0.15rem 0.5rem;
       border-radius: 12px;
       font-size: 0.75rem;
       font-weight: 500;
     }
+    .badge .icon { margin-inline-end: 0.3rem; }
     .badge-telegram { background: #1a3a5c; color: #8bb8f0; }
     .badge-web { background: #1a3a2e; color: #34d399; }
     .avatar {
